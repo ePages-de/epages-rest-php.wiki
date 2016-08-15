@@ -11,6 +11,12 @@ You projects needs to have the following PHP file included / required.
 ```php
 require 'libraries/epages-rest-php/Shop.class.php';
 ```
+## Update this clone
+To get the newestv version.
+```bash
+git fetch
+git pull
+```
 ## Help developing
 You can help to develop this SDK via [forking](https://github.com/ePages-de/epages-rest-php#fork-destination-box) it. Every created [Pull Request](https://github.com/ePages-de/epages-rest-php/pulls) will be checked and could be merged.
 
