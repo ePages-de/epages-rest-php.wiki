@@ -1,6 +1,6 @@
 - [[Installation]]
  - [[Composer]]
- - [[Fork Repository]]
+ - [[Clone Repository]]
  - [[Direct Download]]
 - [[Configuration]]
 - [[Tools]]
