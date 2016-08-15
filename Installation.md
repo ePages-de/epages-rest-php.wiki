@@ -15,3 +15,10 @@ There are several ways to install this SDK:
 ## Requirements
 To use this SDK, you'll need:
 - >= PHP 5.5
+
+***
+> **Previous step: [Startpage](https://github.com/ePages-de/epages-rest-php/wiki)**
+
+> **Next substep: Installation via [[Composer]]**
+
+> **Next step: [[Configuration]]**
