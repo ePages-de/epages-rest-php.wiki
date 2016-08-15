@@ -1,4 +1,3 @@
-# Installation
 The **ePages REST SDK** is made for developing RESTful applications with PHP. Its
 
 1. easy to use
@@ -12,6 +11,6 @@ There are several ways to install this SDK:
 - **[[Fork Repository]]**: You can also fork this GIT repository.
 - **[[Direct Download]]**: Download the latest PHP archive release.
 
-## Requirements
+# Requirements
 To use this SDK, you'll need:
 - >= PHP 5.5
