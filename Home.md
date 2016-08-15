@@ -1,18 +1,3 @@
 # ePages REST SDK
 
-## Installation
-### Composer
-### Direct Download
-## Configuration
-## Tools
-### Formatting
-### Validation
-### Logging
-### Error Reporting
-## Shop Objects
-### The Shop
-### General Objects
-### Products
-### Orders
-## Examples and Best Practices
-## Reference
+This is the PHP REST SDK to easily connect to an ePages shop. You can use it as a developer to develop apps for ePages. Just sign up for the [ePages Developer Program](http://www.epages.cloud/developer/) and create a free developer test shop.
