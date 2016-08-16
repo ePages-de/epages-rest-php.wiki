@@ -119,7 +119,7 @@ To use both Formatter look to the following PHP script:
 <?php
 require 'libraries/epages-rest-php.phar';
 
-# Doing some stuff to get the $logoImage and $galleryImages (e.g. with 3 images)
+# Doing some stuff to get the $logoImage and $galleryImages (e.g. array with 4 images)
 
 echo $imageLogoFormatter->format($logoImage);
 
