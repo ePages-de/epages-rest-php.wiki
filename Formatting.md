@@ -84,10 +84,10 @@ echo $italicAndStrongFormatter->format("String To Format");
 ```
 Both example will produce the following HTML stuff.
 ```html
-<strong><i>String To Format</i></strong>
+<strong><em>String To Format</em></strong>
 ```
 **Pay attention**
-The order in the *formatters* array is important. Changing *ITALIC* and *BOLD* order like `"formatters": ["BOLD", "ITALIC"]` will produce other HTML output: `<i><strong>String To Format</strong></i>`.
+The order in the *formatters* array is important. Changing *ITALIC* and *BOLD* order like `"formatters": ["BOLD", "ITALIC"]` will produce other HTML output: `<em><strong>String To Format</strong></em>`.
 
 ### Lots of extra features
 With this Formatter object there are lots of other useful functions. You can define classes, IDs and other HTML attributes. The following JSON will handle a real example.
@@ -136,3 +136,13 @@ This few lines will produce following HTML definition.
 <img class="gallery" src="..."/><br/>
 <img class="gallery" src="..."/><br/>
 ```
+## Possible Formatters
+With *0.2.0* there are the following Formatters possible to use. Feel free to create an [issue](https://github.com/ePages-de/epages-rest-php/issues) if you want more. The `PLACEHOLDER` is the string which will be formatted.
+
+| **Formatter** | **Result** |
+|-----------|--------|
+| IMAGE  | `<img src="PLACEHOLDER" />` |
+| BOLD  | `<strong>PLACEHOLDER</strong>` |
+| ITALIC  | `<em>PLACEHOLDER</em>` |
+| HYPERLINK  | `<a href="PLACEHOLDER">` |
+| NEWLINE  | `PLACEHOLDER</br>` |
