@@ -145,4 +145,30 @@ With *0.2.0* there are the following Formatters possible to use. Feel free to cr
 | BOLD  | `<strong>PLACEHOLDER</strong>` |
 | ITALIC  | `<em>PLACEHOLDER</em>` |
 | HYPERLINK  | `<a href="PLACEHOLDER">` |
-| NEWLINE  | `PLACEHOLDER</br>` |
+| NEWLINE  | `PLACEHOLDER<br/>` |
+
+## Without config.json
+If you want to create a Formatter object while lifetime without using *config.json* definition its also possible.
+
+**Figure out**: This is *NOT* recommended. The Formatter object is an internal helper object and may can change their functions and attributes!
+```php
+<?php
+require 'libraries/epages-rest-php.phar';
+
+$myOwnFormatter = new ep6\Formatter();
+
+# Add BOLD and ITALIC actions
+$myOwnFormatter->add("BOLD");
+$myOwnFormatter->add("ITALIC");
+# Set an HTML tag ID
+$myOwnFormatter->setID("myTestID");
+# Add some HTML tag classes
+$myOwnFormatter->setClass("classOne");
+$myOwnFormatter->setClass("classTwo");
+# Add some other HTML attributes
+$myOwnFormatter->setAttribute("width", "250");
+$myOwnFormatter->setAttribute("height", "150");
+
+$myOwnFormatter->format("StringToFormat");
+?>
+```
