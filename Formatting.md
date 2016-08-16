@@ -1,0 +1,130 @@
+With the ePages REST SDK its easy to format output without any usage of HTML. The definition of Formatting objects can be done via *config.json* or direct inline PHP.
+
+## Define Formatters via config.json
+### The first example
+All defined Formatters are written down in the *formatting* element of the *config.json*.
+```json
+{
+    "formatting":
+    {
+        "image":
+        {
+            "formatters": ["IMAGE"]
+        },
+        "strong":
+        {
+            "formatters": ["BOLD"]
+        }
+    }
+}
+```
+The little example defines two Formatters with the name *image* and *bold*. With using the SDK you can directly execute this Formatters in PHP.
+```php
+<?php
+require 'libraries/epages-rest-php.phar';
+
+echo $imageFormatter->format("http://path.to.an/image.file");
+echo $strongFormatter->format("makeMeBold");
+?>
+```
+These lines of code will produce the following HTML structure:
+```html
+<img src="http://path.to.an/image.file"/>
+<strong>makeMeBold</strong>
+```
+The *formatters* array does define the Formatters which should be executed.
+### Using more than one Formatter
+#### Solution 1
+Imagine you want to make something looking **strong** and **italic** you can define two seperate Formatters.
+```json
+{
+    "formatting":
+    {
+        "italic":
+        {
+            "formatters": ["ITALIC"]
+        },
+        "strong":
+        {
+            "formatters": ["BOLD"]
+        }
+    }
+}
+```
+The PHP script will work but does not look good.
+```php
+<?php
+require 'libraries/epages-rest-php.phar';
+
+echo $strongFormatter->format(
+        $italicFormatter->format("String To Format");
+     );
+?>
+```
+#### Solution 2
+Its easier to define a single Formatter with more steps of execution:
+```json
+{
+    "formatting":
+    {
+        "italicAndBold":
+        {
+            "formatters": ["ITALIC", "BOLD"]
+        }
+    }
+}
+```
+With this single Formatter you can do two formatting steps with one line of code.
+```php
+<?php
+require 'libraries/epages-rest-php.phar';
+
+echo $italicAndStrongFormatter->format("String To Format");
+?>
+```
+Both example will produce the following HTML stuff.
+```html
+<strong><i>String To Format</i></strong>
+```
+**Pay attention**
+The order in the *formatters* array is important. Changing *ITALIC* and *BOLD* order like `"formatters": ["BOLD", "ITALIC"]` will produce other HTML output: `<i><strong>String To Format</strong></i>`.
+
+### Lots of extra features
+With this Formatter object there are lots of other useful functions. You can define classes, IDs and other HTML attributes. The following JSON will handle a real example.
+```json
+{
+    "formatting":
+    {
+        "imageLogo":
+        {
+            "formatters": ["IMAGE"],
+            "classes": ["borderless"],
+            "id": "logo",
+            "attributes":
+            {
+                "width": "150px",
+                "height": "230px"
+            }
+        },
+        "imageGallery":
+        {
+            "formatters": ["IMAGE", "NEWLINE"],
+            "classes": ["gallery"]
+        }
+    }
+}
+```
+To use both Formatter look to the following PHP script:
+```php
+<?php
+require 'libraries/epages-rest-php.phar';
+
+...
+
+echo $imageLogoFormatter->format($logoImage);
+
+foreach ($galleryImages as $galleryImage) {
+   echo $imageGalleryFormatter->format($galleryImage);
+}
+?>
+```
