@@ -97,13 +97,13 @@ With this Formatter object there are lots of other useful functions. You can def
     {
         "imageLogo":
         {
-            "formatters": ["IMAGE"],
+            "formatters": ["IMAGE", "NEWLINE"],
             "classes": ["borderless"],
             "id": "logo",
             "attributes":
             {
-                "width": "150px",
-                "height": "230px"
+                "width": "150",
+                "height": "230"
             }
         },
         "imageGallery":
@@ -119,7 +119,7 @@ To use both Formatter look to the following PHP script:
 <?php
 require 'libraries/epages-rest-php.phar';
 
-# Doing some stuff to get the $logoImage and $galleryImages
+# Doing some stuff to get the $logoImage and $galleryImages (e.g. with 3 images)
 
 echo $imageLogoFormatter->format($logoImage);
 
@@ -127,4 +127,12 @@ foreach ($galleryImages as $galleryImage) {
    echo $imageGalleryFormatter->format($galleryImage);
 }
 ?>
+```
+This few lines will produce following HTML definition.
+```html
+<img class="borderless" id="logo" with="150" height="230" src="...."/>
+<img class="gallery" src="..."/><br/>
+<img class="gallery" src="..."/><br/>
+<img class="gallery" src="..."/><br/>
+<img class="gallery" src="..."/><br/>
 ```
