@@ -7,7 +7,7 @@ Its easy to configure the *Logger* via *config.json*. For more information about
    "logging":
    {
       "level":      "NOTIFICATION",
-      "output":     "SCREE",
+      "output":     "SCREEN",
       "outputfile": null
    }
 }
